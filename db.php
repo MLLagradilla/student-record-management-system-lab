@@ -4,14 +4,26 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$host    = 'localhost';
-$port    = 3307;            // change to 3306 if your MySQL uses the default port
-$dbname  = 'student_records_db';
-$user    = 'root';
-$pass    = '';
-$charset = 'utf8mb4';
+// Default settings for local XAMPP.
+$config = [
+    'host'    => 'localhost',
+    'port'    => 3307,            // change to 3306 if your MySQL uses the default port
+    'dbname'  => 'student_records_db',
+    'user'    => 'root',
+    'pass'    => '',
+    'charset' => 'utf8mb4',
+];
 
-$dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";
+// On the live host, upload a config.php (see config.example.php) to override the
+// settings above. config.php is listed in .gitignore so passwords never reach GitHub.
+if (file_exists(__DIR__ . '/config.php')) {
+    $config = array_merge($config, require __DIR__ . '/config.php');
+}
+
+$dsn = "mysql:host={$config['host']};port={$config['port']};dbname={$config['dbname']};charset={$config['charset']}";
+$user = $config['user'];
+$pass = $config['pass'];
+
 
 try {
     $pdo = new PDO($dsn, $user, $pass, [

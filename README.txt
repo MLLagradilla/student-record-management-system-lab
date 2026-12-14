@@ -88,3 +88,8 @@ existing database without re-importing, run:
   UPDATE students SET course='Bachelor of Science in Computer Science' WHERE course='BS Computer Science';
   UPDATE students SET course='Bachelor of Science in Information Technology' WHERE course='BS Information Technology';
 (edit.php still opens records with an old course value, so nothing breaks.)
+
+HOSTING (INFINITYFREE) NOTES
+- Import database/project-hosting.sql (no CREATE DATABASE / USE lines) into the database created in the hosting panel.
+- Copy config.example.php to config.php on the host and fill in the host, database name, username, and password.
+- config.php is in .gitignore and must never be pushed to GitHub.
