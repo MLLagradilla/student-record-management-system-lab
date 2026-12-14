@@ -4,10 +4,12 @@ CCS112 - Application Development and Emerging Technologies
 Covers Prelim Laboratory 1 (CREATE + READ) and Prelim Laboratory 2 (UPDATE + DELETE)
 
 GROUP MEMBERS
-(Add names here)
+Lagradilla, Mark Lordy L.
+Peralta, James Dranzer T.
+Segundo, Jewel P.
 
 GITHUB REPOSITORY
-(Paste repository link here)
+https://github.com/MLLagradilla/student-record-management-system-lab
 
 LIVE LINK
 (Paste hosted link here)
@@ -32,12 +34,13 @@ SETUP INSTRUCTIONS
 5. Open db.php and check the connection settings:
    user: root
    password: (empty)
-   port: 3307 (change $port to 3306 if your MySQL uses the default port)
+   port: 3306 (change $port to 3307 if your MySQL uses the default port)
 
 HOW TO RUN
-Records page (READ): http://localhost/student-record-management-system-lab/index.php
 Add form (CREATE):   http://localhost/student-record-management-system-lab/create.php
-(Adjust the folder name in the URL to match the folder you copied into htdocs.)
+Records page (READ): http://localhost/student-record-management-system-lab/index.php
+Edit form (Update):   http://localhost/student-record-management-system-lab/edit.php
+delete form (Delete):   http://localhost/student-record-management-system-lab/delete.php
 
 FILES
 index.php              READ: lists all records, with Edit and Delete buttons
