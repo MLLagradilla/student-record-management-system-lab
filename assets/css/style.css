@@ -1,0 +1,87 @@
+:root {
+    --primary: #1e4fa3;
+    --primary-dark: #163b7a;
+    --danger: #c0392b;
+    --danger-dark: #992d22;
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d9dee7;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+main.container { padding-top: 24px; padding-bottom: 48px; }
+
+.navbar { background: var(--primary); color: #fff; }
+.nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
+.brand { color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.nav-links { display: flex; gap: 6px; }
+.nav-links a { color: #dbe6fb; text-decoration: none; padding: 6px 12px; border-radius: 6px; }
+.nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,.18); color: #fff; }
+
+.page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.page-title { margin: 0 0 4px; font-size: 1.6rem; }
+.page-sub { margin: 0 0 16px; color: var(--muted); }
+.req { color: var(--danger); }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.empty { text-align: center; color: var(--muted); }
+
+.btn { display: inline-block; padding: 9px 18px; border: 1px solid transparent; border-radius: 6px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; text-align: center; }
+.btn-sm { padding: 5px 12px; font-size: .875rem; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-outline { background: #fff; color: var(--primary); border-color: var(--primary); }
+.btn-outline:hover { background: #eef3fc; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger-dark); }
+
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; border: 1px solid; }
+.alert ul { margin: 6px 0 0; padding-left: 20px; }
+.alert-success { background: #e7f6ec; border-color: #9fd6b0; color: #1b5e34; }
+.alert-error { background: #fdecea; border-color: #f2b3ad; color: #8a1f14; }
+
+/* Table */
+.table-wrap { padding: 0; overflow-x: auto; }
+table.records { width: 100%; border-collapse: collapse; }
+table.records th, table.records td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: .92rem; }
+table.records th { background: #eef1f7; font-weight: 600; white-space: nowrap; }
+table.records tbody tr:hover { background: #f8faff; }
+.row-actions { white-space: nowrap; }
+.row-actions .btn { margin-right: 4px; }
+
+/* Forms */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.field { display: flex; flex-direction: column; }
+.field label { font-weight: 600; margin-bottom: 4px; }
+.field input, .field select { padding: 9px 10px; border: 1px solid var(--border); border-radius: 6px; font: inherit; background: #fff; }
+.field input:focus, .field select:focus { outline: 2px solid #9bb8ea; border-color: var(--primary); }
+.field input:disabled { background: #eef0f4; color: var(--muted); }
+.actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+/* Delete confirmation */
+.confirm-box { max-width: 560px; border-top: 4px solid var(--danger); }
+.confirm-title { font-size: 1.15rem; font-weight: 600; margin-top: 0; }
+.detail { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 12px 0; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; font-weight: 600; }
+.warning { color: var(--danger); font-weight: 600; }
+
+/* Mobile */
+@media (max-width: 720px) {
+    .form-grid { grid-template-columns: 1fr; }
+    table.records thead { display: none; }
+    table.records, table.records tbody, table.records tr, table.records td { display: block; width: 100%; }
+    table.records tr { border-bottom: 8px solid var(--bg); padding: 6px 0; }
+    table.records td { display: flex; justify-content: space-between; gap: 12px; border-bottom: none; padding: 6px 14px; text-align: right; }
+    table.records td::before { content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left; }
+    .row-actions { justify-content: flex-end; }
+}
