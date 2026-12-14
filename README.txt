@@ -11,8 +11,8 @@ Segundo, Jewel P.
 GITHUB REPOSITORY
 https://github.com/MLLagradilla/student-record-management-system-lab
 
-LIVE LINK
-(Paste hosted link here)
+GITHUB LIVE LINK
+https://studentms-crud.infinityfree.io/
 
 LAB COVERAGE
 Lab 1: create.php (CREATE), index.php (READ), db.php, database/project.sql, assets/css/style.css
